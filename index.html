@@ -15,7 +15,7 @@ body{font-family:'Inter Tight',Cairo,system-ui,sans-serif;color:var(--ink);backg
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--rose-d);outline-offset:3px;border-radius:8px}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:var(--ivory);padding:10px 16px;border-radius:99px}.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:-70px;transition:top .2s;z-index:200;background:var(--ink);color:var(--ivory);padding:10px 16px;border-radius:99px}.skip:focus{top:8px}
 /* NAV */
 .nav{direction:ltr;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:16px;padding:10px 20px;border-radius:999px;background:rgba(255,250,245,.85);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 36px rgba(61,33,41,.13);max-width:calc(100vw - 24px)}
 .brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
@@ -143,21 +143,61 @@ footer{background:var(--ink);color:rgba(255,250,245,.6);text-align:center;paddin
 .checkout a{padding:13px 26px;border-radius:999px;background:var(--blush);color:var(--ink);font-weight:900;white-space:nowrap;min-height:50px;display:inline-flex;align-items:center}
 .fly{position:fixed;z-index:120;border-radius:999px 999px 16px 16px;object-fit:cover;pointer-events:none;box-shadow:0 16px 40px rgba(61,33,41,.4)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.logo svg{width:100%;height:100%;display:block}.logo{background:none!important;border:0!important;overflow:visible}footer .flogo{display:inline-block;width:30px;height:30px;vertical-align:-9px;margin-inline-end:8px}footer .flogo svg{width:100%;height:100%;display:block}.brand>svg{width:40px;height:40px;flex:none}
+/* BOOKING (preferred date/time request) */
+html{scroll-padding-top:112px}img{max-width:100%}
+.waicon{width:21px;height:21px;flex:none}
+.checkout[hidden]{display:none!important}
+#summaryBox{min-width:0}
+.booking{padding:10px 24px 96px;max-width:1180px;margin:0 auto}
+.bk-card{background:#fff;border:1px solid var(--line);border-radius:32px;padding:36px;box-shadow:0 22px 54px rgba(0,0,0,.07)}
+.bk-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:34px;margin-top:8px}
+.bk-grid>*{min-width:0}.bk-card{min-width:0}
+.bk-step{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:26px 0 12px}
+.bk-step:first-child{margin-top:0}
+.bk-services{display:flex;flex-direction:column;gap:10px}
+.bk-row{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:13px 16px;font-weight:700}
+.bk-row .bk-price{white-space:nowrap;opacity:.75;font-weight:800}
+.bk-remove{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);font-size:17px;line-height:1;display:grid;place-items:center}
+.bk-empty{border:1.5px dashed var(--line);border-radius:16px;padding:18px;text-align:center;opacity:.85}
+.bk-empty a{font-weight:900;text-decoration:underline}
+.bk-dates{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;max-width:100%}
+.bk-date{flex:0 0 auto;min-width:74px;border:1.5px solid var(--line);border-radius:18px;padding:11px 8px;background:#fff;text-align:center;line-height:1.25;color:inherit;font:inherit;cursor:pointer}
+.bk-date small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.bk-date b{display:block;font-size:21px}
+.bk-date span{font-size:12px;font-weight:700;opacity:.7}
+.bk-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.bk-time{border:1.5px solid var(--line);border-radius:999px;padding:12px 8px;background:#fff;font-weight:800;min-height:50px;color:inherit;font:inherit;cursor:pointer}
+.bk-date.sel,.bk-time.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bk-date.sel small,.bk-date.sel span{opacity:.85}
+.bk-name{width:100%;padding:15px 18px;border:1.5px solid var(--line);border-radius:16px;font:inherit;background:#fff;color:inherit}
+.bk-summary{background:var(--blush);border-radius:24px;padding:24px;height:fit-content;position:sticky;top:112px}
+.bk-summary h3{font-size:19px;margin-bottom:14px}
+.bk-sum-line{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-weight:600}
+.bk-sum-line span:last-child{white-space:nowrap;font-weight:800}
+.bk-sum-total{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:18px}
+.bk-when{margin-top:14px;line-height:1.65;font-weight:700}
+.bk-note{font-size:13.5px;line-height:1.6;opacity:.78;margin-top:14px}
+.bk-confirm{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;background:#25D366;color:#063d1e;font-weight:900;padding:16px 22px;border-radius:999px;min-height:56px;text-align:center}
+.bk-confirm.disabled{opacity:.45;cursor:not-allowed}
+.bk-hint{font-size:13px;text-align:center;margin-top:10px;opacity:.75;font-weight:700}
+@media(max-width:820px){.bk-grid{grid-template-columns:1fr}.bk-summary{position:static}.bk-card{padding:24px 18px;border-radius:26px}}
+@media(max-width:560px){.checkout{border-radius:26px;padding:12px 14px}.checkout a{padding:12px 16px}#summaryTotal{display:block;margin-inline-start:0!important}}
 </style></head>
 <body>
 <a class="skip" href="#shop" data-i18n="skip">Skip to services</a>
 <div class="grain" aria-hidden="true"></div>
 <header class="nav">
   <a class="brand" href="#hero" aria-label="Angelique Luxury by Studio">
-    <svg width="38" height="46" viewBox="0 0 64 76" aria-hidden="true"><path d="M10 72V34a22 22 0 0 1 44 0v38" fill="none" stroke="#b76e79" stroke-width="3"/><path d="M19 72V36a13 13 0 0 1 26 0v36" fill="none" stroke="#dfa7ad" stroke-width="2"/><text x="32" y="60" text-anchor="middle" font-family="Georgia" font-size="30" fill="#3d2129">A</text><circle cx="32" cy="8" r="3" fill="#b76e79"/></svg>
+    <svg viewBox="0 0 64 64" role="img" aria-label="Angelique Luxury logo"><path d="M12 58V32a20 20 0 0 1 40 0v26" fill="none" stroke="#b76e79" stroke-width="3"/><path d="M19 58V34a13 13 0 0 1 26 0v24" fill="none" stroke="#dfa7ad" stroke-width="2"/><path d="M32 24 22 50M32 24l10 26M26 41h12" stroke="#3d2129" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M8 30c5-2 8-6 9-11M56 30c-5-2-8-6-9-11" stroke="#c9a86a" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="32" cy="9" r="3.2" fill="#b76e79"/></svg>
     <span class="word">ANGELIQUE<small>LUXURY BY STUDIO · DUBAI</small></span>
   </a>
   <nav aria-label="Main">
-    <a href="#hero" data-i18n="nav1">Treatments</a><a href="#story" data-i18n="nav2">Booking</a><a href="#shop" data-i18n="nav3">Services</a><a href="#reviews" data-i18n="nav4">Reviews</a><a href="#visit" data-i18n="nav5">Visit</a>
+    <a href="#hero" data-i18n="nav1">Treatments</a><a href="#booking" data-i18n="nav2">Booking</a><a href="#shop" data-i18n="nav3">Services</a><a href="#reviews" data-i18n="nav4">Reviews</a><a href="#visit" data-i18n="nav5">Visit</a>
   </nav>
   <span class="chip hide" id="scrollPct" aria-hidden="true">0%</span>
   <button class="chip" id="langToggle" type="button" aria-label="Switch language / تبديل اللغة">العربية</button>
-  <a class="bookpill" id="navBook" href="#" target="_blank" rel="noopener"><span data-i18n="book">Book</span><span class="bagcount" id="bagCount">0</span></a>
+  <a class="bookpill" id="navBook" href="#booking" aria-label="Book on WhatsApp"><svg class="waicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span class="bagcount" id="bagCount">0</span></a>
 </header>
 <main>
 <section class="hero" id="hero" aria-label="Angelique Luxury treatments">
@@ -207,6 +247,33 @@ footer{background:var(--ink);color:rgba(255,250,245,.6);text-align:center;paddin
   <div class="grid" id="servicesGrid"></div>
 </section>
 
+
+<section class="booking" id="booking" aria-label="Book an appointment">
+  <p class="kicker" data-i18n="bkKicker">Book an appointment</p>
+  <h2 data-i18n="bkTitle" style="font-size:clamp(32px,4.6vw,54px);line-height:1.05;margin-top:8px">Pick a preferred date &amp; time</h2>
+  <p data-i18n="bkSub" style="opacity:.72;margin:14px 0 30px;max-width:680px;line-height:1.65">Choose your services above, then a preferred date and time. This is a request — the salon confirms availability on WhatsApp before your appointment is set.</p>
+  <div class="bk-card"><div class="bk-grid">
+    <div>
+      <p class="bk-step" data-i18n="bkStep1">1 · Your services</p>
+      <div class="bk-services" id="bkServices"></div>
+      <p class="bk-step" data-i18n="bkStep2">2 · Preferred date</p>
+      <div class="bk-dates" id="bkDates" role="group" aria-label="Preferred date"></div>
+      <p class="bk-step" data-i18n="bkStep3">3 · Preferred time</p>
+      <div class="bk-times" id="bkTimes" role="group" aria-label="Preferred time"></div>
+      <p class="bk-step"><label for="bkName" data-i18n="bkStep4">4 · Your name (optional)</label></p>
+      <input class="bk-name" id="bkName" type="text" dir="auto" autocomplete="name" maxlength="60" placeholder="Your name">
+    </div>
+    <aside class="bk-summary" aria-label="Booking summary">
+      <h3 data-i18n="bkSummary">Booking summary</h3>
+      <div id="bkSumLines"></div>
+      <p class="bk-when" id="bkWhen"></p>
+      <p class="bk-note" data-i18n="bkNote">Preferred date &amp; time only — not a guaranteed slot. The salon will confirm availability, or suggest the nearest alternative, on WhatsApp.</p>
+      <a class="bk-confirm disabled" id="bkConfirm" target="_blank" rel="noopener" aria-disabled="true"><svg class="waicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span data-i18n="bkConfirm">Confirm on WhatsApp</span></a>
+      <p class="bk-hint" id="bkHint" data-i18n="bkHint">Select a service, date and time to continue.</p>
+    </aside>
+  </div></div>
+</section>
+
 <section class="section" id="gallery" aria-label="Recent work" style="padding-top:10px">
   <p class="kicker" data-i18n="galKicker">Recent work</p>
   <h2 data-i18n="galTitle">From the studio feed</h2>
@@ -234,7 +301,7 @@ footer{background:var(--ink);color:rgba(255,250,245,.6);text-align:center;paddin
       <p data-i18n="visitText">Appointments are booked by Instagram DM or WhatsApp. Message the studio to reserve your time, and the exact location will be confirmed with your booking.</p>
       <p dir="ltr" style="font-weight:800;opacity:1">WhatsApp +971 50 524 7459<br>Instagram @angeliqueluxurybystudio</p>
       <div class="contactrow">
-        <a class="wabtn" id="visitWa" href="#" target="_blank" rel="noopener" data-i18n="visitBtn">Book on WhatsApp</a>
+        <a class="wabtn" id="visitWa" href="https://wa.me/971505247459" target="_blank" rel="noopener" data-i18n="visitBtn">Book on WhatsApp</a>
         <a class="dmbtn" href="https://www.instagram.com/angeliqueluxurybystudio" target="_blank" rel="noopener" data-i18n="dmBtn">DM on Instagram</a>
       </div>
     </div>
@@ -242,11 +309,11 @@ footer{background:var(--ink);color:rgba(255,250,245,.6);text-align:center;paddin
   </div>
 </section>
 </main>
-<footer>© <span id="year"></span> Angelique Luxury by Studio — Dubai · <span data-i18n="foot">Prices in AED, confirmed at booking.</span></footer>
+<footer><span class="flogo" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Angelique Luxury logo"><path d="M12 58V32a20 20 0 0 1 40 0v26" fill="none" stroke="#b76e79" stroke-width="3"/><path d="M19 58V34a13 13 0 0 1 26 0v24" fill="none" stroke="#dfa7ad" stroke-width="2"/><path d="M32 24 22 50M32 24l10 26M26 41h12" stroke="#3d2129" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M8 30c5-2 8-6 9-11M56 30c-5-2-8-6-9-11" stroke="#c9a86a" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="32" cy="9" r="3.2" fill="#b76e79"/></svg></span>© <span id="year"></span> Angelique Luxury by Studio — Dubai · <span data-i18n="foot">Prices in AED, confirmed at booking.</span></footer>
 
-<aside class="checkout" id="checkout" aria-label="Booking summary">
+<aside class="checkout" id="checkout" aria-label="Booking summary" hidden>
   <div id="summaryBox"><strong id="summaryCount"></strong><span id="summaryTotal" style="opacity:.78;margin-inline-start:10px"></span></div>
-  <a id="checkoutWa" href="#" target="_blank" rel="noopener" data-i18n="checkout">Confirm on WhatsApp</a>
+  <a id="checkoutWa" href="#booking"><svg class="waicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span data-i18n="chooseDate">Choose date &amp; time</span></a>
 </aside>
 
 <script>
@@ -276,8 +343,8 @@ const SALON_DATA={
  ]
 };
 const I18N={
- en:{skip:"Skip to services",nav1:"Treatments",nav2:"Booking",nav3:"Services",nav4:"Reviews",nav5:"Visit",book:"Book",add:"Add to booking",shopKicker:"Price list · AED",shopTitle:"Choose your set, book in one tap",shopSub:"Published prices from the studio. Select one or more services and confirm by DM or WhatsApp — the exact location is confirmed when your appointment is booked.",galKicker:"Recent work",galTitle:"From the studio feed",revKicker:"Reviews",revTitle:"Honest, from day one",revSub:"We would rather show you real work than invented words.",revText:"Angelique Luxury by Studio is a new studio and has no verified customer reviews published yet — so we display none. See the latest sets on Instagram, and be one of the first to share your experience after your appointment.",visitKicker:"Visit",visitTitle:"Dubai — location confirmed on booking",visitText:"Appointments are booked by Instagram DM or WhatsApp. Message the studio to reserve your time, and the exact location will be confirmed with your booking.",visitBtn:"Book on WhatsApp",dmBtn:"DM on Instagram",foot:"Prices in AED, confirmed at booking.",checkout:"Confirm on WhatsApp",selected:"selected",addBtn:"Add to booking",added:"Added ✓",total:"Total",from:"from",dmPrice:"price by DM",hello:"Hello Angelique Luxury by Studio, I would like to book:",enquiry:"Hello Angelique Luxury by Studio, I would like to ask about appointments."},
- ar:{skip:"تخطي إلى الخدمات",nav1:"العلاجات",nav2:"الحجز",nav3:"الخدمات",nav4:"الآراء",nav5:"الزيارة",book:"احجزي",add:"أضيفي للحجز",shopKicker:"قائمة الأسعار · درهم",shopTitle:"اختاري طقمك واحجزي بضغطة",shopSub:"أسعار معلنة من الستوديو. اختاري خدمة أو أكثر وأكدي عبر الرسائل أو واتساب، ويُؤكَّد الموقع الدقيق عند حجز موعدك.",galKicker:"أحدث الأعمال",galTitle:"من حساب الستوديو",revKicker:"الآراء",revTitle:"صدق منذ اليوم الأول",revSub:"نفضّل أن نعرض عملًا حقيقيًا على كلمات مخترعة.",revText:"أنجليك لاكشري ستوديو جديد وليس لديه آراء عميلات موثقة منشورة بعد، لذلك لا نعرض أي آراء. شاهدي أحدث الأطقم على إنستجرام، وكوني من أوائل من يشاركن تجربتهن بعد الموعد.",visitKicker:"الزيارة",visitTitle:"دبي — يُؤكَّد الموقع عند الحجز",visitText:"تُحجز المواعيد عبر رسائل إنستجرام أو واتساب. راسلي الستوديو لحجز وقتك، وسيُؤكَّد الموقع الدقيق مع حجزك.",visitBtn:"احجزي عبر واتساب",dmBtn:"راسلي على إنستجرام",foot:"الأسعار بالدرهم وتؤكد عند الحجز.",checkout:"تأكيد عبر واتساب",selected:"مختارة",addBtn:"أضيفي للحجز",added:"تمت الإضافة ✓",total:"الإجمالي",from:"يبدأ من",dmPrice:"السعر عبر الرسائل",hello:"مرحبًا Angelique Luxury by Studio، أود حجز:",enquiry:"مرحبًا Angelique Luxury by Studio، أود الاستفسار عن المواعيد."}
+ en:{skip:"Skip to services",nav1:"Treatments",nav2:"Booking",nav3:"Services",nav4:"Reviews",nav5:"Visit",book:"Book",add:"Add to booking",shopKicker:"Price list · AED",shopTitle:"Choose your set, book in one tap",shopSub:"Published prices from the studio. Select one or more services and confirm by DM or WhatsApp — the exact location is confirmed when your appointment is booked.",galKicker:"Recent work",galTitle:"From the studio feed",revKicker:"Reviews",revTitle:"Honest, from day one",revSub:"We would rather show you real work than invented words.",revText:"Angelique Luxury by Studio is a new studio and has no verified customer reviews published yet — so we display none. See the latest sets on Instagram, and be one of the first to share your experience after your appointment.",visitKicker:"Visit",visitTitle:"Dubai — location confirmed on booking",visitText:"Appointments are booked by Instagram DM or WhatsApp. Message the studio to reserve your time, and the exact location will be confirmed with your booking.",visitBtn:"Book on WhatsApp",dmBtn:"DM on Instagram",foot:"Prices in AED, confirmed at booking.",checkout:"Confirm on WhatsApp",selected:"selected",addBtn:"Add to booking",added:"Added ✓",total:"Total",from:"from",dmPrice:"price by DM",hello:"Hello Angelique Luxury by Studio, I would like to book:",enquiry:"Hello Angelique Luxury by Studio, I would like to ask about appointments.",bookWa:"Book on WhatsApp",chooseDate:"Choose date & time",bkKicker:"Book an appointment",bkTitle:"Pick a preferred date & time",bkSub:"Choose your services above, then a preferred date and time. This is a request — the salon confirms availability on WhatsApp before your appointment is set.",bkStep1:"1 · Your services",bkStep2:"2 · Preferred date",bkStep3:"3 · Preferred time",bkStep4:"4 · Your name (optional)",bkNamePh:"Your name",bkNone:"No services selected yet.",bkPick:"Choose services",bkSummary:"Booking summary",bkConfirm:"Confirm on WhatsApp",bkHint:"Select a service, date and time to continue.",bkNote:"Preferred date & time only — not a guaranteed slot. The salon will confirm availability, or suggest the nearest alternative, on WhatsApp.",bkPrefDate:"Preferred date",bkPrefTime:"Preferred time",bkName:"Name",bkRemove:"Remove",bkToday:"Today",bkTomorrow:"Tomorrow",bkMsgNote:"Please confirm availability — thank you."},
+ ar:{skip:"تخطي إلى الخدمات",nav1:"العلاجات",nav2:"الحجز",nav3:"الخدمات",nav4:"الآراء",nav5:"الزيارة",book:"احجزي",add:"أضيفي للحجز",shopKicker:"قائمة الأسعار · درهم",shopTitle:"اختاري طقمك واحجزي بضغطة",shopSub:"أسعار معلنة من الستوديو. اختاري خدمة أو أكثر وأكدي عبر الرسائل أو واتساب، ويُؤكَّد الموقع الدقيق عند حجز موعدك.",galKicker:"أحدث الأعمال",galTitle:"من حساب الستوديو",revKicker:"الآراء",revTitle:"صدق منذ اليوم الأول",revSub:"نفضّل أن نعرض عملًا حقيقيًا على كلمات مخترعة.",revText:"أنجليك لاكشري ستوديو جديد وليس لديه آراء عميلات موثقة منشورة بعد، لذلك لا نعرض أي آراء. شاهدي أحدث الأطقم على إنستجرام، وكوني من أوائل من يشاركن تجربتهن بعد الموعد.",visitKicker:"الزيارة",visitTitle:"دبي — يُؤكَّد الموقع عند الحجز",visitText:"تُحجز المواعيد عبر رسائل إنستجرام أو واتساب. راسلي الستوديو لحجز وقتك، وسيُؤكَّد الموقع الدقيق مع حجزك.",visitBtn:"احجزي عبر واتساب",dmBtn:"راسلي على إنستجرام",foot:"الأسعار بالدرهم وتؤكد عند الحجز.",checkout:"تأكيد عبر واتساب",selected:"مختارة",addBtn:"أضيفي للحجز",added:"تمت الإضافة ✓",total:"الإجمالي",from:"يبدأ من",dmPrice:"السعر عبر الرسائل",hello:"مرحبًا Angelique Luxury by Studio، أود حجز:",enquiry:"مرحبًا Angelique Luxury by Studio، أود الاستفسار عن المواعيد.",bookWa:"احجزي عبر واتساب",chooseDate:"اختاري التاريخ والوقت",bkKicker:"حجز موعد",bkTitle:"اختاري التاريخ والوقت المفضّلين",bkSub:"اختاري خدماتك أعلاه، ثم التاريخ والوقت المفضّلين. هذا طلب حجز، ويؤكّد الصالون التوفر عبر واتساب قبل تثبيت موعدك.",bkStep1:"1 · خدماتك",bkStep2:"2 · التاريخ المفضّل",bkStep3:"3 · الوقت المفضّل",bkStep4:"4 · اسمك (اختياري)",bkNamePh:"اسمك",bkNone:"لم تختاري أي خدمة بعد.",bkPick:"اختاري الخدمات",bkSummary:"ملخص الحجز",bkConfirm:"تأكيد عبر واتساب",bkHint:"اختاري خدمة وتاريخًا ووقتًا للمتابعة.",bkNote:"التاريخ والوقت مفضّلان فقط وليسا موعدًا مضمونًا. سيؤكّد الصالون التوفر أو يقترح أقرب بديل عبر واتساب.",bkPrefDate:"التاريخ المفضّل",bkPrefTime:"الوقت المفضّل",bkName:"الاسم",bkRemove:"إزالة",bkToday:"اليوم",bkTomorrow:"غدًا",bkMsgNote:"يرجى تأكيد التوفر، شكرًا لكم."}
 };
 let lang="en",activeIdx=0,qty=1,busy=false;
 const selected=new Map();
@@ -286,7 +353,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(window.gsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 (()=>{let pts=[];for(let i=0;i<64;i++){let r=i%2?43:51,a=Math.PI*i/32;pts.push((r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1));}$("stickerPoly").setAttribute("points",pts.join(" "));})();
 const orbPos=[[0,8,80],[-2,58,64],[84,78,70],[76,-2,56],[4,84,50],[-4,32,48]];
-const orbs=orbPos.map(p=>{let d=document.createElement("div");d.className="orb";d.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${p[2]}px;height:${p[2]*1.18}px`;d.innerHTML=`<img alt="">`;$("stageArt").appendChild(d);return d;});
+const orbs=orbPos.map(p=>{let d=document.createElement("div");d.className="orb";d.setAttribute("aria-hidden","true");d.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${p[2]}px;height:${p[2]*1.18}px`;d.innerHTML=`<img alt="">`;$("stageArt").appendChild(d);return d;});
 function grad(el,t){el.style.background=`radial-gradient(120% 120% at 8% 0%, ${t.c1} 0%, ${t.c2} 80%)`;}
 function splitTitle(t){
  const mk=(txt,cls)=>{let s=document.createElement("span");s.className="line "+cls;
@@ -306,7 +373,7 @@ function renderHero(idx){
  $("stickerText").innerHTML=t.sticker[lang].replace("\n","<br>");
  $("counter").textContent=`0${idx+1} / 05`;
  orbs.forEach((o,i)=>{o.querySelector("img").src=IMG[(idx+i+1)%IMG.length];});
- [...$("selector").children].forEach((b,i)=>{b.classList.toggle("active",i===idx);b.setAttribute("aria-selected",i===idx);});
+ [...$("selector").children].forEach((b,i)=>{b.classList.toggle("active",i===idx);b.setAttribute("aria-selected",i===idx);b.setAttribute("aria-label",SALON_DATA.treatments[i].label[lang]+" — "+SALON_DATA.treatments[i].priceLabel[lang]);});
  updatePrice();
 }
 function burst(){
@@ -351,6 +418,7 @@ SALON_DATA.treatments.forEach((t,i)=>{
 $("prevBtn").addEventListener("click",()=>changeTo(activeIdx-1));
 $("nextBtn").addEventListener("click",()=>changeTo(activeIdx+1));
 addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea,select,[contenteditable]")||scrollY>innerHeight*.8)return;
  if(e.key==="ArrowDown"||e.key==="ArrowRight")changeTo(activeIdx+1);
  if(e.key==="ArrowUp"||e.key==="ArrowLeft")changeTo(activeIdx-1);
 });
@@ -387,10 +455,10 @@ function flyToBag(fromEl,imgSrc,done){
   .to(img,{y:b.top-(a.top-10),scale:.3,rotation:540,duration:.42,ease:"power1.in"},.52);
 }
 $("heroAdd").addEventListener("click",e=>{
- const t=SALON_DATA.treatments[activeIdx],key="hero-"+t.id,prev=selected.get(key);
+ const t=SALON_DATA.treatments[activeIdx],key=SALON_DATA.services[activeIdx].id,prev=selected.get(key);
  flyToBag(e.currentTarget,t.image,()=>{
    selected.set(key,{name:t.label,price:t.price,from:t.from,qty:(prev?prev.qty:0)+qty});
-   qty=1;updatePrice();renderSummary();pop($("bagCount"));
+   qty=1;updatePrice();renderShop();renderSummary();pop($("bagCount"));
  });
 });
 function renderShop(){
@@ -417,14 +485,83 @@ function renderSummary(){
    if(it.price===null){hasDm=true;lines.push(`• ${it.name[lang]} (${it.qty}) — ${I18N[lang].dmPrice}`);}
    else{if(it.from)hasFrom=true;total+=it.price*it.qty;lines.push(`• ${it.name[lang]} (${it.qty}) — ${it.from?I18N[lang].from+" ":""}${it.price*it.qty} AED`);}});
  $("bagCount").textContent=count;
- $("checkout").classList.toggle("show",count>0);
+ $("checkout").classList.toggle("show",count>0);$("checkout").hidden=count===0;
  $("summaryCount").textContent=`${count} ${I18N[lang].selected}`;
  $("summaryTotal").textContent=`${I18N[lang].total}: ${hasFrom?I18N[lang].from+" ":""}${total} AED${hasDm?" + "+I18N[lang].dmPrice:""}`;
  let msg=lines.length?`${I18N[lang].hello}\n${lines.join("\n")}\n${I18N[lang].total}: ${hasFrom?I18N[lang].from+" ":""}${total} AED${hasDm?" + "+I18N[lang].dmPrice:""}`:I18N[lang].enquiry;
  let url=`https://wa.me/${SALON_DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`;
- $("checkoutWa").href=url;$("navBook").href=url;$("visitWa").href=url;
+ $("visitWa").href=url;updateBooking();
 }
-$("galleryGrid").innerHTML=IMG.map((src,i)=>`<figure><img src="${src}" alt="Angelique Luxury nail work ${i+1}" loading="lazy"></figure>`).join("");
+
+/* BOOKING: preferred date/time request, salon confirms on WhatsApp */
+let bkDate=null,bkTime=null;
+const BK_TIMES=["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
+function bkDubaiToday(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dubai"}));d.setHours(12,0,0,0);return d;}
+function bkISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function bkFmtDate(iso,opts){let p=iso.split("-").map(Number);return new Intl.DateTimeFormat(lang==="ar"?"ar-AE":"en-GB",opts||{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(p[0],p[1]-1,p[2],12));}
+function bkFmtTime(t){let p=t.split(":").map(Number),d=new Date();d.setHours(p[0],p[1],0,0);return new Intl.DateTimeFormat(lang==="ar"?"ar-AE":"en-GB",{hour:"numeric",minute:"2-digit"}).format(d);}
+function bkMoney(v,from){let dm=I18N[lang].dmPrice||(lang==="ar"?"السعر عبر الرسائل":"price by DM");if(v===null)return dm;return (from?I18N[lang].from+" ":"")+(lang==="ar"?v+" د.إ":"AED "+v);}
+function updateBooking(){
+ let list=$("bkServices");if(!list)return;
+ let entries=[...selected.entries()];
+ list.innerHTML="";
+ if(!entries.length){list.innerHTML=`<div class="bk-empty">${I18N[lang].bkNone} <a href="#shop">${I18N[lang].bkPick}</a></div>`;}
+ entries.forEach(([key,it])=>{
+  let row=document.createElement("div");row.className="bk-row";
+  let nm=document.createElement("span");nm.textContent=it.name[lang]+(it.qty>1?" ×"+it.qty:"");
+  let pr=document.createElement("span");pr.className="bk-price";pr.textContent=bkMoney(it.price===null?null:it.price*it.qty,it.from);
+  let rm=document.createElement("button");rm.type="button";rm.className="bk-remove";rm.textContent="×";
+  rm.setAttribute("aria-label",I18N[lang].bkRemove+" "+it.name[lang]);
+  rm.addEventListener("click",()=>{selected.delete(key);renderShop();renderSummary();});
+  row.append(nm,pr,rm);list.appendChild(row);
+ });
+ let dates=$("bkDates");dates.innerHTML="";let today=bkDubaiToday();
+ for(let i=0;i<30;i++){let d=new Date(today);d.setDate(d.getDate()+i);let iso=bkISO(d);
+  let b=document.createElement("button");b.type="button";b.className="bk-date"+(bkDate===iso?" sel":"");
+  b.setAttribute("aria-pressed",bkDate===iso);b.setAttribute("aria-label",bkFmtDate(iso));
+  let tag=i===0?I18N[lang].bkToday:i===1?I18N[lang].bkTomorrow:bkFmtDate(iso,{weekday:"short"});
+  b.innerHTML=`<small></small><b></b><span></span>`;
+  b.children[0].textContent=tag;b.children[1].textContent=d.getDate();b.children[2].textContent=bkFmtDate(iso,{month:"short"});
+  b.addEventListener("click",()=>{bkDate=iso;updateBooking();});dates.appendChild(b);}
+ let times=$("bkTimes");times.innerHTML="";
+ BK_TIMES.forEach(t=>{let b=document.createElement("button");b.type="button";b.className="bk-time"+(bkTime===t?" sel":"");
+  b.setAttribute("aria-pressed",bkTime===t);b.textContent=bkFmtTime(t);
+  b.addEventListener("click",()=>{bkTime=t;updateBooking();});times.appendChild(b);});
+ let total=0,hasFrom=false,hasDm=false,sum=$("bkSumLines");sum.innerHTML="";
+ if(!entries.length){sum.innerHTML=`<div class="bk-sum-line"><span>${I18N[lang].bkNone}</span></div>`;}
+ entries.forEach(([,it])=>{if(it.price===null)hasDm=true;else{total+=it.price*it.qty;if(it.from)hasFrom=true;}
+  let r=document.createElement("div");r.className="bk-sum-line";
+  let a=document.createElement("span");a.textContent=it.name[lang]+(it.qty>1?" ×"+it.qty:"");
+  let c=document.createElement("span");c.textContent=bkMoney(it.price===null?null:it.price*it.qty,it.from);
+  r.append(a,c);sum.appendChild(r);});
+ if(entries.length){let r=document.createElement("div");r.className="bk-sum-line bk-sum-total";
+  r.innerHTML=`<span>${I18N[lang].total}</span><span></span>`;
+  r.children[1].textContent=bkMoney(total,hasFrom)+(hasDm?" + "+bkMoney(null):"");sum.appendChild(r);}
+ let when=[];
+ if(bkDate)when.push(I18N[lang].bkPrefDate+": "+bkFmtDate(bkDate));
+ if(bkTime)when.push(I18N[lang].bkPrefTime+": "+bkFmtTime(bkTime));
+ $("bkWhen").textContent=when.join(" · ");
+ $("bkName").placeholder=I18N[lang].bkNamePh;
+ let count=entries.reduce((n,[,it])=>n+it.qty,0);
+ $("navBook").setAttribute("aria-label",I18N[lang].bookWa+" ("+count+" "+I18N[lang].selected+")");
+ $("bagCount").setAttribute("aria-label",count+" "+I18N[lang].selected);
+ let ready=entries.length>0&&bkDate&&bkTime,btn=$("bkConfirm");
+ btn.classList.toggle("disabled",!ready);btn.setAttribute("aria-disabled",!ready);
+ $("bkHint").style.display=ready?"none":"";
+ if(ready){
+  let lines=[I18N[lang].hello];
+  entries.forEach(([,it])=>lines.push("• "+it.name[lang]+" ×"+it.qty+" — "+bkMoney(it.price===null?null:it.price*it.qty,it.from)));
+  lines.push(I18N[lang].total+": "+bkMoney(total,hasFrom)+(hasDm?" + "+bkMoney(null):""));
+  lines.push(I18N[lang].bkPrefDate+": "+bkFmtDate(bkDate));
+  lines.push(I18N[lang].bkPrefTime+": "+bkFmtTime(bkTime));
+  let nm=$("bkName").value.trim();if(nm)lines.push(I18N[lang].bkName+": "+nm);
+  lines.push(I18N[lang].bkMsgNote);
+  btn.href="https://wa.me/"+SALON_DATA.whatsappNumber+"?text="+encodeURIComponent(lines.join("\n"));
+ }else btn.removeAttribute("href");
+}
+$("bkName").addEventListener("input",updateBooking);
+function renderGallery(){$("galleryGrid").innerHTML=IMG.map((src,i)=>`<figure><img src="${src}" alt="${lang==="ar"?"عمل أظافر من أنجليك لاكشري":"Angelique Luxury nail work"} ${i+1}" loading="lazy"></figure>`).join("");}
+renderGallery();
 $("storyVisual").style.backgroundImage=`url("${IMG[5]}")`;
 $("visitImg").src=IMG[3];
 $("year").textContent=new Date().getFullYear();
@@ -462,14 +599,14 @@ $("hero").addEventListener("pointermove",e=>{tx=e.clientX/innerWidth-.5;ty=e.cli
 })(0);
 function setLang(l){
  lang=l;document.documentElement.lang=l;document.documentElement.dir="ltr";document.body.dataset.lang=l;
- ["shop","story","gallery","reviews","visit"].forEach(id=>$(id).dir=l==="ar"?"rtl":"ltr");
+ ["shop","story","booking","gallery","reviews","visit"].forEach(id=>$(id).dir=l==="ar"?"rtl":"ltr");
  document.querySelector("footer").dir=l==="ar"?"rtl":"ltr";
  $("summaryBox").dir=l==="ar"?"rtl":"ltr";$("heroCopy").dir=l==="ar"?"rtl":"ltr";$("heroCopy").style.textAlign=l==="ar"?"right":"left";
  $("langToggle").textContent=l==="ar"?"English":"العربية";
  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=I18N[l][el.dataset.i18n];});
  $("salonMeta").textContent=SALON_DATA.address[l];
  curChapter=-1;setChapter(0);
- renderHero(activeIdx);renderShop();renderSummary();onScroll();
+ renderGallery();renderHero(activeIdx);renderShop();renderSummary();onScroll();
 }
 $("langToggle").addEventListener("click",()=>setLang(lang==="en"?"ar":"en"));
 $("salonMeta").textContent=SALON_DATA.address.en;
